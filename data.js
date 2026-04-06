@@ -152,241 +152,245 @@ const LOAD_PLAN_CONFIG = {
 };
 
 // ============================================
-// Sample Lines rows — demo data using ONLY valid load plans
+// Sample Lines — ALL rows from reference data
+// Load Qty = ROC Qty from the verified images
 // ============================================
 const SAMPLE_LINES = [
+  // ── Load Plan: 100106013063 (Subtotal: 16) ──
   {
-    machine: 'HTRIMC01',
-    machineDesc: 'Trimming Machine 01',
-    node: 'N01',
-    loadPlan: '100101014198',
-    size: 'AA',
-    sizeDesc: '1220 X 2440',
-    thickness: '0.50MM',
-    family: 'Laminate Standard',
-    finishing: 'Suede',
-    grade: 'A',
-    specialMaterial: '',
-    loadQty: 141,
-    balanceQty: 0,
-    actualQty: 43,
-    defectedQty: 0,
-    thicknessQty: 0,
-    breakdown: null
+    machine: 'HTRIMC01', machineDesc: 'Trimming Machine 01', node: 'N01',
+    loadPlan: '100106013063', size: 'AB', sizeDesc: '1550 X 1860',
+    thickness: '12.00MM', family: 'Compact Standard', finishing: 'Suede',
+    grade: '', specialMaterial: '', loadQty: 14, balanceQty: 0,
+    actualQty: 0, defectedQty: 0, thicknessQty: 0, breakdown: null
   },
   {
-    machine: 'HTRIMC01',
-    machineDesc: 'Trimming Machine 01',
-    node: 'N01',
-    loadPlan: '100101014198',
-    size: 'AA',
-    sizeDesc: '1220 X 2440',
-    thickness: '0.80MM',
-    family: 'Laminate Chalk Board',
-    finishing: 'Matt',
-    grade: 'A',
-    specialMaterial: '',
-    loadQty: 40,
-    balanceQty: 0,
-    actualQty: 20,
-    defectedQty: 0,
-    thicknessQty: 0,
-    breakdown: null
+    machine: 'HTRIMC01', machineDesc: 'Trimming Machine 01', node: 'N01',
+    loadPlan: '100106013063', size: 'AB', sizeDesc: '1550 X 1860',
+    thickness: '18.00MM', family: 'Compact Standard', finishing: 'Suede',
+    grade: '', specialMaterial: '', loadQty: 2, balanceQty: 0,
+    actualQty: 0, defectedQty: 0, thicknessQty: 0, breakdown: null
+  },
+  // ── Load Plan: 100101014198 (Subtotal: 243) ──
+  {
+    machine: 'HTRIMC02', machineDesc: 'Trimming Machine 02', node: 'N02',
+    loadPlan: '100101014198', size: 'AA', sizeDesc: '1220 X 2440',
+    thickness: '0.80MM', family: 'Laminate Chalk Board', finishing: 'Matt',
+    grade: '', specialMaterial: '', loadQty: 16, balanceQty: 0,
+    actualQty: 0, defectedQty: 0, thicknessQty: 0, breakdown: null
   },
   {
-    machine: 'HTRIMC02',
-    machineDesc: 'Trimming Machine 02',
-    node: 'N02',
-    loadPlan: '100101014198',
-    size: 'AA',
-    sizeDesc: '1220 X 2440',
-    thickness: '1.00MM',
-    family: 'Laminate MR Plus',
-    finishing: 'Tuff Gloss',
-    grade: 'A',
-    specialMaterial: '',
-    loadQty: 99,
-    balanceQty: 0,
-    actualQty: 94,
-    defectedQty: 0,
-    thicknessQty: 0,
-    breakdown: null
+    machine: 'HTRIMC02', machineDesc: 'Trimming Machine 02', node: 'N02',
+    loadPlan: '100101014198', size: 'AA', sizeDesc: '1220 X 2440',
+    thickness: '1.00MM', family: 'Laminate Chalk Board', finishing: 'Matt',
+    grade: '', specialMaterial: '', loadQty: 4, balanceQty: 0,
+    actualQty: 0, defectedQty: 0, thicknessQty: 0, breakdown: null
   },
   {
-    machine: 'HTRIMC02',
-    machineDesc: 'Trimming Machine 02',
-    node: 'N02',
-    loadPlan: '100103014006',
-    size: 'AA',
-    sizeDesc: '1220 X 2440',
-    thickness: '0.70MM',
-    family: 'Laminate Standard',
-    finishing: 'Bark',
-    grade: 'A',
-    specialMaterial: '',
-    loadQty: 86,
-    balanceQty: 0,
-    actualQty: 2,
-    defectedQty: 0,
-    thicknessQty: 0,
-    breakdown: null
+    machine: 'HTRIMC02', machineDesc: 'Trimming Machine 02', node: 'N02',
+    loadPlan: '100101014198', size: 'AA', sizeDesc: '1220 X 2440',
+    thickness: '1.00MM', family: 'Laminate MR Plus', finishing: 'Tuff Gloss',
+    grade: '', specialMaterial: '', loadQty: 126, balanceQty: 0,
+    actualQty: 0, defectedQty: 0, thicknessQty: 0, breakdown: null
   },
   {
-    machine: 'HTRIMC03',
-    machineDesc: 'Trimming Machine 03',
-    node: 'N03',
-    loadPlan: '100106013063',
-    size: 'AB',
-    sizeDesc: '1550 X 1860',
-    thickness: '12.00MM',
-    family: 'Compact Standard',
-    finishing: 'Suede',
-    grade: 'A',
-    specialMaterial: '',
-    loadQty: 10,
-    balanceQty: 0,
-    actualQty: 10,
-    defectedQty: 0,
-    thicknessQty: 0,
-    breakdown: null
+    machine: 'HTRIMC03', machineDesc: 'Trimming Machine 03', node: 'N03',
+    loadPlan: '100101014198', size: 'AA', sizeDesc: '1220 X 2440',
+    thickness: '0.50MM', family: 'Laminate Standard', finishing: 'Suede',
+    grade: '', specialMaterial: '', loadQty: 8, balanceQty: 0,
+    actualQty: 0, defectedQty: 0, thicknessQty: 0, breakdown: null
   },
   {
-    machine: 'HTRIMC03',
-    machineDesc: 'Trimming Machine 03',
-    node: 'N03',
-    loadPlan: '100102010528',
-    size: 'AA',
-    sizeDesc: '1220 X 2440',
-    thickness: '0.80MM',
-    family: 'Laminate Standard',
-    finishing: 'Matt',
-    grade: 'A',
-    specialMaterial: '',
-    loadQty: 65,
-    balanceQty: 0,
-    actualQty: 50,
-    defectedQty: 2,
-    thicknessQty: 0,
-    breakdown: null
+    machine: 'HTRIMC03', machineDesc: 'Trimming Machine 03', node: 'N03',
+    loadPlan: '100101014198', size: 'AA', sizeDesc: '1220 X 2440',
+    thickness: '0.60MM', family: 'Laminate Standard', finishing: 'Suede',
+    grade: '', specialMaterial: '', loadQty: 16, balanceQty: 0,
+    actualQty: 0, defectedQty: 0, thicknessQty: 0, breakdown: null
   },
   {
-    machine: 'HTRIMC04',
-    machineDesc: 'Trimming Machine 04',
-    node: 'N04',
-    loadPlan: '100103014006',
-    size: 'AA',
-    sizeDesc: '1220 X 2440',
-    thickness: '0.80MM',
-    family: 'Laminate Standard',
-    finishing: 'Horizon',
-    grade: 'A',
-    specialMaterial: '',
-    loadQty: 120,
-    balanceQty: 0,
-    actualQty: 115,
-    defectedQty: 3,
-    thicknessQty: 1,
-    breakdown: {
-      timeIn: '10:30',
-      timeOut: '11:00',
-      totalHours: '0:30',
-      remark: 'Blade change'
-    }
+    machine: 'HTRIMC03', machineDesc: 'Trimming Machine 03', node: 'N03',
+    loadPlan: '100101014198', size: 'AA', sizeDesc: '1220 X 2440',
+    thickness: '0.70MM', family: 'Laminate Standard', finishing: 'Suede',
+    grade: '', specialMaterial: '', loadQty: 73, balanceQty: 0,
+    actualQty: 0, defectedQty: 0, thicknessQty: 0, breakdown: null
+  },
+  // ── Load Plan: 100103014006 (Subtotal: 187) ──
+  {
+    machine: 'HTRIMC04', machineDesc: 'Trimming Machine 04', node: 'N04',
+    loadPlan: '100103014006', size: 'AA', sizeDesc: '1220 X 2440',
+    thickness: '0.70MM', family: 'Laminate Postforming', finishing: 'Wave',
+    grade: '', specialMaterial: '', loadQty: 8, balanceQty: 0,
+    actualQty: 0, defectedQty: 0, thicknessQty: 0, breakdown: null
   },
   {
-    machine: 'HTRIMC04',
-    machineDesc: 'Trimming Machine 04',
-    node: 'N04',
-    loadPlan: '100103014006',
-    size: 'AC',
-    sizeDesc: '1245 X 2464',
-    thickness: '0.70MM',
-    family: 'Laminate Standard',
-    finishing: 'Suede',
-    grade: 'A',
-    specialMaterial: '',
-    loadQty: 55,
-    balanceQty: 0,
-    actualQty: 48,
-    defectedQty: 1,
-    thicknessQty: 0,
-    breakdown: null
+    machine: 'HTRIMC04', machineDesc: 'Trimming Machine 04', node: 'N04',
+    loadPlan: '100103014006', size: 'AA', sizeDesc: '1220 X 2440',
+    thickness: '0.70MM', family: 'Laminate Standard', finishing: 'Bark',
+    grade: '', specialMaterial: '', loadQty: 4, balanceQty: 0,
+    actualQty: 0, defectedQty: 0, thicknessQty: 0, breakdown: null
   },
   {
-    machine: 'HTRIMC05',
-    machineDesc: 'Trimming Machine 05',
-    node: 'N05',
-    loadPlan: '100106013063',
-    size: 'AB',
-    sizeDesc: '1550 X 1860',
-    thickness: '18.00MM',
-    family: 'Compact Standard',
-    finishing: 'Suede',
-    grade: 'A',
-    specialMaterial: '',
-    loadQty: 25,
-    balanceQty: 0,
-    actualQty: 22,
-    defectedQty: 0,
-    thicknessQty: 0,
-    breakdown: null
+    machine: 'HTRIMC04', machineDesc: 'Trimming Machine 04', node: 'N04',
+    loadPlan: '100103014006', size: 'AA', sizeDesc: '1220 X 2440',
+    thickness: '0.70MM', family: 'Laminate Standard', finishing: 'Linen',
+    grade: '', specialMaterial: '', loadQty: 8, balanceQty: 0,
+    actualQty: 0, defectedQty: 0, thicknessQty: 0, breakdown: null
   },
   {
-    machine: 'HTRIMC05',
-    machineDesc: 'Trimming Machine 05',
-    node: 'N05',
-    loadPlan: '100102010531',
-    size: 'AA',
-    sizeDesc: '1220 X 2440',
-    thickness: '0.70MM',
-    family: 'Laminate Standard',
-    finishing: 'Streak',
-    grade: 'A',
-    specialMaterial: '',
-    loadQty: 78,
-    balanceQty: 0,
-    actualQty: 70,
-    defectedQty: 4,
-    thicknessQty: 2,
-    breakdown: null
+    machine: 'HTRIMC05', machineDesc: 'Trimming Machine 05', node: 'N05',
+    loadPlan: '100103014006', size: 'AC', sizeDesc: '1245 X 2464',
+    thickness: '0.70MM', family: 'Laminate Standard', finishing: 'Suede',
+    grade: '', specialMaterial: '', loadQty: 83, balanceQty: 0,
+    actualQty: 0, defectedQty: 0, thicknessQty: 0, breakdown: null
   },
   {
-    machine: 'HTRIMC06',
-    machineDesc: 'Trimming Machine 06',
-    node: 'N06',
-    loadPlan: '100102010531',
-    size: 'AA',
-    sizeDesc: '1220 X 2440',
-    thickness: '1.00MM',
-    family: 'Laminate Standard',
-    finishing: 'Nuback Leather',
-    grade: 'A',
-    specialMaterial: '',
-    loadQty: 30,
-    balanceQty: 0,
-    actualQty: 28,
-    defectedQty: 0,
-    thicknessQty: 0,
-    breakdown: null
+    machine: 'HTRIMC05', machineDesc: 'Trimming Machine 05', node: 'N05',
+    loadPlan: '100103014006', size: 'AA', sizeDesc: '1220 X 2440',
+    thickness: '0.80MM', family: 'Laminate Standard', finishing: 'Horizon',
+    grade: '', specialMaterial: '', loadQty: 4, balanceQty: 0,
+    actualQty: 0, defectedQty: 0, thicknessQty: 0, breakdown: null
   },
   {
-    machine: 'HTRIMC06',
-    machineDesc: 'Trimming Machine 06',
-    node: 'N06',
-    loadPlan: '100102010528',
-    size: 'AA',
-    sizeDesc: '1220 X 2440',
-    thickness: '0.70MM',
-    family: 'Laminate Standard',
-    finishing: 'Streak',
-    grade: 'A',
-    specialMaterial: '',
-    loadQty: 42,
-    balanceQty: 0,
-    actualQty: 38,
-    defectedQty: 1,
-    thicknessQty: 0,
-    breakdown: null
+    machine: 'HTRIMC05', machineDesc: 'Trimming Machine 05', node: 'N05',
+    loadPlan: '100103014006', size: 'AA', sizeDesc: '1220 X 2440',
+    thickness: '0.80MM', family: 'Laminate Standard', finishing: 'Valley',
+    grade: '', specialMaterial: '', loadQty: 10, balanceQty: 0,
+    actualQty: 0, defectedQty: 0, thicknessQty: 0, breakdown: null
+  },
+  {
+    machine: 'HTRIMC06', machineDesc: 'Trimming Machine 06', node: 'N06',
+    loadPlan: '100103014006', size: 'AA', sizeDesc: '1220 X 2440',
+    thickness: '1.00MM', family: 'Laminate Standard', finishing: 'Feathertouch',
+    grade: '', specialMaterial: '', loadQty: 14, balanceQty: 0,
+    actualQty: 0, defectedQty: 0, thicknessQty: 0, breakdown: null
+  },
+  {
+    machine: 'HTRIMC06', machineDesc: 'Trimming Machine 06', node: 'N06',
+    loadPlan: '100103014006', size: 'AA', sizeDesc: '1220 X 2440',
+    thickness: '1.00MM', family: 'Laminate Standard', finishing: 'Gemstone',
+    grade: '', specialMaterial: '', loadQty: 2, balanceQty: 0,
+    actualQty: 0, defectedQty: 0, thicknessQty: 0, breakdown: null
+  },
+  {
+    machine: 'HTRIMC06', machineDesc: 'Trimming Machine 06', node: 'N06',
+    loadPlan: '100103014006', size: 'AA', sizeDesc: '1220 X 2440',
+    thickness: '1.00MM', family: 'Laminate Standard', finishing: 'Suede',
+    grade: '', specialMaterial: '', loadQty: 42, balanceQty: 0,
+    actualQty: 0, defectedQty: 0, thicknessQty: 0, breakdown: null
+  },
+  {
+    machine: 'HTRIMC07', machineDesc: 'Trimming Machine 07', node: 'N07',
+    loadPlan: '100103014006', size: 'AA', sizeDesc: '1220 X 2440',
+    thickness: '1.00MM', family: 'Laminate Standard', finishing: 'Vertiline',
+    grade: '', specialMaterial: '', loadQty: 8, balanceQty: 0,
+    actualQty: 0, defectedQty: 0, thicknessQty: 0, breakdown: null
+  },
+  {
+    machine: 'HTRIMC07', machineDesc: 'Trimming Machine 07', node: 'N07',
+    loadPlan: '100103014006', size: 'AA', sizeDesc: '1220 X 2440',
+    thickness: '1.00MM', family: 'Laminate Standard', finishing: 'Wave',
+    grade: '', specialMaterial: '', loadQty: 12, balanceQty: 0,
+    actualQty: 0, defectedQty: 0, thicknessQty: 0, breakdown: null
+  },
+  // ── Load Plan: 100102010528 (Subtotal: 157) ──
+  {
+    machine: 'HTRIMC07', machineDesc: 'Trimming Machine 07', node: 'N07',
+    loadPlan: '100102010528', size: 'AA', sizeDesc: '1220 X 2440',
+    thickness: '0.50MM', family: 'Laminate Standard', finishing: 'Matt',
+    grade: '', specialMaterial: '', loadQty: 5, balanceQty: 0,
+    actualQty: 0, defectedQty: 0, thicknessQty: 0, breakdown: null
+  },
+  {
+    machine: 'HTRIMC08', machineDesc: 'Trimming Machine 08', node: 'N08',
+    loadPlan: '100102010528', size: 'AA', sizeDesc: '1220 X 2440',
+    thickness: '0.60MM', family: 'Laminate Standard', finishing: 'Matt',
+    grade: '', specialMaterial: '', loadQty: 7, balanceQty: 0,
+    actualQty: 0, defectedQty: 0, thicknessQty: 0, breakdown: null
+  },
+  {
+    machine: 'HTRIMC08', machineDesc: 'Trimming Machine 08', node: 'N08',
+    loadPlan: '100102010528', size: 'AA', sizeDesc: '1220 X 2440',
+    thickness: '0.70MM', family: 'Laminate Standard', finishing: 'Streak',
+    grade: '', specialMaterial: '', loadQty: 2, balanceQty: 0,
+    actualQty: 0, defectedQty: 0, thicknessQty: 0, breakdown: null
+  },
+  {
+    machine: 'HTRIMC08', machineDesc: 'Trimming Machine 08', node: 'N08',
+    loadPlan: '100102010528', size: 'AA', sizeDesc: '1220 X 2440',
+    thickness: '0.80MM', family: 'Laminate Standard', finishing: 'Matt',
+    grade: '', specialMaterial: '', loadQty: 71, balanceQty: 0,
+    actualQty: 0, defectedQty: 0, thicknessQty: 0, breakdown: null
+  },
+  {
+    machine: 'HTRIMC01', machineDesc: 'Trimming Machine 01', node: 'N01',
+    loadPlan: '100102010528', size: 'AA', sizeDesc: '1220 X 2440',
+    thickness: '0.80MM', family: 'Laminate Standard', finishing: 'Reckon',
+    grade: '', specialMaterial: '', loadQty: 8, balanceQty: 0,
+    actualQty: 0, defectedQty: 0, thicknessQty: 0, breakdown: null
+  },
+  {
+    machine: 'HTRIMC01', machineDesc: 'Trimming Machine 01', node: 'N01',
+    loadPlan: '100102010528', size: 'AA', sizeDesc: '1220 X 2440',
+    thickness: '1.00MM', family: 'Laminate Standard', finishing: 'Suede',
+    grade: '', specialMaterial: '', loadQty: 64, balanceQty: 0,
+    actualQty: 0, defectedQty: 0, thicknessQty: 0, breakdown: null
+  },
+  // ── Load Plan: 100102010531 (Subtotal: 149) ──
+  {
+    machine: 'HTRIMC02', machineDesc: 'Trimming Machine 02', node: 'N02',
+    loadPlan: '100102010531', size: 'AA', sizeDesc: '1220 X 2440',
+    thickness: '0.50MM', family: 'Laminate Standard', finishing: 'Matt',
+    grade: '', specialMaterial: '', loadQty: 34, balanceQty: 0,
+    actualQty: 0, defectedQty: 0, thicknessQty: 0, breakdown: null
+  },
+  {
+    machine: 'HTRIMC02', machineDesc: 'Trimming Machine 02', node: 'N02',
+    loadPlan: '100102010531', size: 'AA', sizeDesc: '1220 X 2440',
+    thickness: '0.60MM', family: 'Laminate Standard', finishing: 'Matt',
+    grade: '', specialMaterial: '', loadQty: 4, balanceQty: 0,
+    actualQty: 0, defectedQty: 0, thicknessQty: 0, breakdown: null
+  },
+  {
+    machine: 'HTRIMC03', machineDesc: 'Trimming Machine 03', node: 'N03',
+    loadPlan: '100102010531', size: 'AA', sizeDesc: '1220 X 2440',
+    thickness: '0.70MM', family: 'Laminate Standard', finishing: 'Matt',
+    grade: '', specialMaterial: '', loadQty: 4, balanceQty: 0,
+    actualQty: 0, defectedQty: 0, thicknessQty: 0, breakdown: null
+  },
+  {
+    machine: 'HTRIMC03', machineDesc: 'Trimming Machine 03', node: 'N03',
+    loadPlan: '100102010531', size: 'AA', sizeDesc: '1220 X 2440',
+    thickness: '0.70MM', family: 'Laminate Standard', finishing: 'Streak',
+    grade: '', specialMaterial: '', loadQty: 24, balanceQty: 0,
+    actualQty: 0, defectedQty: 0, thicknessQty: 0, breakdown: null
+  },
+  {
+    machine: 'HTRIMC03', machineDesc: 'Trimming Machine 03', node: 'N03',
+    loadPlan: '100102010531', size: 'AA', sizeDesc: '1220 X 2440',
+    thickness: '0.70MM', family: 'Laminate Standard', finishing: 'Suede',
+    grade: '', specialMaterial: '', loadQty: 23, balanceQty: 0,
+    actualQty: 0, defectedQty: 0, thicknessQty: 0, breakdown: null
+  },
+  {
+    machine: 'HTRIMC04', machineDesc: 'Trimming Machine 04', node: 'N04',
+    loadPlan: '100102010531', size: 'AA', sizeDesc: '1220 X 2440',
+    thickness: '0.70MM', family: 'Laminate Standard', finishing: 'Super Suede',
+    grade: '', specialMaterial: '', loadQty: 24, balanceQty: 0,
+    actualQty: 0, defectedQty: 0, thicknessQty: 0, breakdown: null
+  },
+  {
+    machine: 'HTRIMC04', machineDesc: 'Trimming Machine 04', node: 'N04',
+    loadPlan: '100102010531', size: 'AA', sizeDesc: '1220 X 2440',
+    thickness: '1.00MM', family: 'Laminate Standard', finishing: 'Nuback Leather',
+    grade: '', specialMaterial: '', loadQty: 10, balanceQty: 0,
+    actualQty: 0, defectedQty: 0, thicknessQty: 0, breakdown: null
+  },
+  {
+    machine: 'HTRIMC04', machineDesc: 'Trimming Machine 04', node: 'N04',
+    loadPlan: '100102010531', size: 'AA', sizeDesc: '1220 X 2440',
+    thickness: 'MIX THICKNESS', family: 'Total Waste', finishing: 'No Finish / Gangue Pressed',
+    grade: '', specialMaterial: '', loadQty: 26, balanceQty: 0,
+    actualQty: 0, defectedQty: 0, thicknessQty: 0, breakdown: null
   }
 ];
 
