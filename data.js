@@ -3,7 +3,7 @@
 // ============================================
 
 const SAMPLE_DATA = {
-  // FAMILY Dropdown — 14 values
+  // FAMILY Dropdown — only families used in the 5 load plans
   familyValues: [
     '',
     'Compact Standard',
@@ -11,70 +11,48 @@ const SAMPLE_DATA = {
     'Laminate Postforming',
     'Laminate MR Plus',
     'Laminate Chalk Board',
-    'Laminate Meta Foil',
-    'Softy Standard',
-    'Laminate Unicolor',
-    'Laminate Decoliner',
-    'Fire Resist Std Exterior Grade Both Side',
-    'Laminate Door Skin',
-    'Laminate Marker',
-    'Compact Std Exterior Grade One Side',
     'Total Waste'
   ],
 
-  // FINISHING Dropdown — 27 values
+  // FINISHING Dropdown — only finishings used in the 5 load plans
   finishingValues: [
     '',
     'Suede',
-    'Hi Gloss',
     'Matt',
     'Tuff Gloss',
-    'Glossy',
     'Streak',
-    'Gemstone',
+    'Reckon',
+    'Bark',
     'Feathertouch',
+    'Gemstone',
     'Wave',
     'Linen',
     'Horizon',
-    'Bark',
-    'Vertiline',
     'Valley',
-    'Reckon',
-    'Nuback Leather',
+    'Vertiline',
     'Super Suede',
-    'Micro Line',
-    'Galactic',
-    'Venza',
-    'Pearl',
-    'Grains',
-    'Cement',
-    'Veneer',
-    'Fine Wood',
-    'Pebble Touch',
+    'Nuback Leather',
     'No Finish / Gangue Pressed'
   ],
 
-  // SIZE dropdown — 2 options
-  sizeValues: ['', 'AA', 'AC'],
+  // SIZE dropdown — 3 options (AA, AB, AC)
+  sizeValues: ['', 'AA', 'AB', 'AC'],
 
   // SIZE → Size Description auto-mapping
   sizeDescriptionMap: {
     'AA': '1220 X 2440',
+    'AB': '1550 X 1860',
     'AC': '1245 X 2464'
   },
 
-  // THICKNESS values — 12 options
+  // THICKNESS values — all unique across load plans
   thicknessValues: [
     '',
     '0.50MM',
     '0.60MM',
     '0.70MM',
     '0.80MM',
-    '0.90MM',
     '1.00MM',
-    '1.20MM',
-    '1.50MM',
-    '6.00MM',
     '12.00MM',
     '18.00MM',
     'MIX THICKNESS'
@@ -133,66 +111,58 @@ const SAMPLE_DATA = {
 
 // ============================================
 // Load Plan → Allowed Dropdown Values Config
-// Each load plan restricts Family, Size, Thickness & Finishing
+// EXACTLY 5 load plans from the reference images
 // ============================================
 const LOAD_PLAN_CONFIG = {
-  '100101014175': {
-    families: ['Laminate Standard', 'Laminate MR Plus', 'Laminate Postforming', 'Laminate Chalk Board'],
-    sizes: ['AA', 'AC'],
-    thicknesses: ['0.60MM', '0.70MM', '0.80MM', '0.90MM', '1.00MM', '1.20MM', '1.50MM', 'MIX THICKNESS'],
-    finishings: ['Suede', 'Hi Gloss', 'Matt', 'Tuff Gloss', 'Glossy', 'Streak', 'Feathertouch', 'Wave', 'Linen', 'Horizon', 'Vertiline', 'Nuback Leather', 'Super Suede', 'No Finish / Gangue Pressed']
-  },
-  '100101014176': {
-    families: ['Laminate Standard', 'Laminate Chalk Board'],
-    sizes: ['AA'],
-    thicknesses: ['0.60MM', '0.70MM', '0.80MM'],
-    finishings: ['Glossy', 'Feathertouch', 'Wave', 'Suede']
-  },
+  // Load Plan 1: Compact Standard only
   '100106013063': {
-    families: ['Compact Standard', 'Total Waste'],
-    sizes: ['AA'],
-    thicknesses: ['6.00MM', '12.00MM', '18.00MM', 'MIX THICKNESS'],
-    finishings: ['Suede', 'Matt', 'No Finish / Gangue Pressed', 'Nuback Leather', 'Super Suede', 'Streak']
-  },
-  '100106010544': {
     families: ['Compact Standard'],
-    sizes: ['AA'],
-    thicknesses: ['12.00MM'],
+    sizes: ['AB'],
+    thicknesses: ['12.00MM', '18.00MM'],
     finishings: ['Suede']
   },
-  '100101010528': {
+  // Load Plan 2: Chalk Board + MR Plus + Standard
+  '100101014198': {
+    families: ['Laminate Chalk Board', 'Laminate MR Plus', 'Laminate Standard'],
+    sizes: ['AA'],
+    thicknesses: ['0.50MM', '0.60MM', '0.70MM', '0.80MM', '1.00MM'],
+    finishings: ['Matt', 'Tuff Gloss', 'Suede']
+  },
+  // Load Plan 3: Postforming + Standard, 2 sizes, 9 finishes
+  '100103014006': {
+    families: ['Laminate Postforming', 'Laminate Standard'],
+    sizes: ['AA', 'AC'],
+    thicknesses: ['0.70MM', '0.80MM', '1.00MM'],
+    finishings: ['Bark', 'Feathertouch', 'Gemstone', 'Horizon', 'Linen', 'Suede', 'Valley', 'Vertiline', 'Wave']
+  },
+  // Load Plan 4: Standard only, 4 finishes
+  '100102010528': {
     families: ['Laminate Standard'],
     sizes: ['AA'],
-    thicknesses: ['0.80MM', '1.00MM'],
-    finishings: ['Suede', 'Matt']
+    thicknesses: ['0.50MM', '0.60MM', '0.70MM', '0.80MM', '1.00MM'],
+    finishings: ['Matt', 'Streak', 'Reckon', 'Suede']
   },
-  '100101014544': {
-    families: ['Laminate Standard', 'Laminate MR Plus'],
+  // Load Plan 5: Standard + Total Waste, 6 finishes
+  '100102010531': {
+    families: ['Laminate Standard', 'Total Waste'],
     sizes: ['AA'],
-    thicknesses: ['0.60MM', '0.70MM', '0.80MM', '1.00MM'],
-    finishings: ['Suede', 'Matt', 'Glossy']
-  },
-  '100101014198': {
-    families: ['Laminate Standard', 'Laminate Chalk Board'],
-    sizes: ['AA'],
-    thicknesses: ['0.60MM', '0.70MM', '0.80MM', '1.00MM'],
-    finishings: ['Suede', 'Matt', 'Glossy', 'Tuff Gloss']
+    thicknesses: ['0.50MM', '0.60MM', '0.70MM', '1.00MM', 'MIX THICKNESS'],
+    finishings: ['Matt', 'Streak', 'Suede', 'Super Suede', 'Nuback Leather', 'No Finish / Gangue Pressed']
   }
 };
 
 // ============================================
-// Sample Lines rows — top 12 from real data
-// Grouping: Load Plan No + Size + Thickness + Family + Finish + Grade = 1 row
+// Sample Lines rows — demo data using ONLY valid load plans
 // ============================================
 const SAMPLE_LINES = [
   {
     machine: 'HTRIMC01',
     machineDesc: 'Trimming Machine 01',
     node: 'N01',
-    loadPlan: '100101014175',
+    loadPlan: '100101014198',
     size: 'AA',
     sizeDesc: '1220 X 2440',
-    thickness: '0.60MM',
+    thickness: '0.50MM',
     family: 'Laminate Standard',
     finishing: 'Suede',
     grade: 'A',
@@ -208,12 +178,12 @@ const SAMPLE_LINES = [
     machine: 'HTRIMC01',
     machineDesc: 'Trimming Machine 01',
     node: 'N01',
-    loadPlan: '100101014175',
+    loadPlan: '100101014198',
     size: 'AA',
     sizeDesc: '1220 X 2440',
-    thickness: '0.70MM',
-    family: 'Laminate Standard',
-    finishing: 'Glossy',
+    thickness: '0.80MM',
+    family: 'Laminate Chalk Board',
+    finishing: 'Matt',
     grade: 'A',
     specialMaterial: '',
     loadQty: 40,
@@ -227,7 +197,7 @@ const SAMPLE_LINES = [
     machine: 'HTRIMC02',
     machineDesc: 'Trimming Machine 02',
     node: 'N02',
-    loadPlan: '100101014175',
+    loadPlan: '100101014198',
     size: 'AA',
     sizeDesc: '1220 X 2440',
     thickness: '1.00MM',
@@ -246,13 +216,13 @@ const SAMPLE_LINES = [
     machine: 'HTRIMC02',
     machineDesc: 'Trimming Machine 02',
     node: 'N02',
-    loadPlan: '100101014176',
+    loadPlan: '100103014006',
     size: 'AA',
     sizeDesc: '1220 X 2440',
-    thickness: '0.60MM',
+    thickness: '0.70MM',
     family: 'Laminate Standard',
-    finishing: 'Glossy',
-    grade: 'B',
+    finishing: 'Bark',
+    grade: 'A',
     specialMaterial: '',
     loadQty: 86,
     balanceQty: 0,
@@ -266,8 +236,8 @@ const SAMPLE_LINES = [
     machineDesc: 'Trimming Machine 03',
     node: 'N03',
     loadPlan: '100106013063',
-    size: 'AA',
-    sizeDesc: '1220 X 2440',
+    size: 'AB',
+    sizeDesc: '1550 X 1860',
     thickness: '12.00MM',
     family: 'Compact Standard',
     finishing: 'Suede',
@@ -284,7 +254,7 @@ const SAMPLE_LINES = [
     machine: 'HTRIMC03',
     machineDesc: 'Trimming Machine 03',
     node: 'N03',
-    loadPlan: '100101014175',
+    loadPlan: '100102010528',
     size: 'AA',
     sizeDesc: '1220 X 2440',
     thickness: '0.80MM',
@@ -303,12 +273,12 @@ const SAMPLE_LINES = [
     machine: 'HTRIMC04',
     machineDesc: 'Trimming Machine 04',
     node: 'N04',
-    loadPlan: '100101014175',
+    loadPlan: '100103014006',
     size: 'AA',
     sizeDesc: '1220 X 2440',
-    thickness: '0.90MM',
-    family: 'Laminate Postforming',
-    finishing: 'Hi Gloss',
+    thickness: '0.80MM',
+    family: 'Laminate Standard',
+    finishing: 'Horizon',
     grade: 'A',
     specialMaterial: '',
     loadQty: 120,
@@ -327,13 +297,13 @@ const SAMPLE_LINES = [
     machine: 'HTRIMC04',
     machineDesc: 'Trimming Machine 04',
     node: 'N04',
-    loadPlan: '100101014176',
-    size: 'AA',
-    sizeDesc: '1220 X 2440',
+    loadPlan: '100103014006',
+    size: 'AC',
+    sizeDesc: '1245 X 2464',
     thickness: '0.70MM',
     family: 'Laminate Standard',
-    finishing: 'Feathertouch',
-    grade: 'B',
+    finishing: 'Suede',
+    grade: 'A',
     specialMaterial: '',
     loadQty: 55,
     balanceQty: 0,
@@ -347,11 +317,11 @@ const SAMPLE_LINES = [
     machineDesc: 'Trimming Machine 05',
     node: 'N05',
     loadPlan: '100106013063',
-    size: 'AA',
-    sizeDesc: '1220 X 2440',
+    size: 'AB',
+    sizeDesc: '1550 X 1860',
     thickness: '18.00MM',
     family: 'Compact Standard',
-    finishing: 'Matt',
+    finishing: 'Suede',
     grade: 'A',
     specialMaterial: '',
     loadQty: 25,
@@ -365,11 +335,11 @@ const SAMPLE_LINES = [
     machine: 'HTRIMC05',
     machineDesc: 'Trimming Machine 05',
     node: 'N05',
-    loadPlan: '100101014175',
-    size: 'AC',
-    sizeDesc: '1245 X 2464',
-    thickness: '1.00MM',
-    family: 'Laminate MR Plus',
+    loadPlan: '100102010531',
+    size: 'AA',
+    sizeDesc: '1220 X 2440',
+    thickness: '0.70MM',
+    family: 'Laminate Standard',
     finishing: 'Streak',
     grade: 'A',
     specialMaterial: '',
@@ -384,12 +354,12 @@ const SAMPLE_LINES = [
     machine: 'HTRIMC06',
     machineDesc: 'Trimming Machine 06',
     node: 'N06',
-    loadPlan: '100101014176',
+    loadPlan: '100102010531',
     size: 'AA',
     sizeDesc: '1220 X 2440',
-    thickness: '0.80MM',
-    family: 'Laminate Chalk Board',
-    finishing: 'Glossy',
+    thickness: '1.00MM',
+    family: 'Laminate Standard',
+    finishing: 'Nuback Leather',
     grade: 'A',
     specialMaterial: '',
     loadQty: 30,
@@ -403,13 +373,13 @@ const SAMPLE_LINES = [
     machine: 'HTRIMC06',
     machineDesc: 'Trimming Machine 06',
     node: 'N06',
-    loadPlan: '100101014175',
+    loadPlan: '100102010528',
     size: 'AA',
     sizeDesc: '1220 X 2440',
-    thickness: '0.60MM',
+    thickness: '0.70MM',
     family: 'Laminate Standard',
-    finishing: 'Wave',
-    grade: 'B',
+    finishing: 'Streak',
+    grade: 'A',
     specialMaterial: '',
     loadQty: 42,
     balanceQty: 0,
