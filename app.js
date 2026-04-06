@@ -98,8 +98,8 @@ document.addEventListener('DOMContentLoaded', () => {
       <td><select class="table-select family-select">${familyOptions}</select></td>
       <td><select class="table-select finishing-select">${finishingOptions}</select></td>
       <td><input type="text" class="table-input" value="${data.specialMaterial || ''}" placeholder="Material"></td>
-      <td><input type="number" class="table-input" value="${data.loadQty ?? ''}" placeholder="0"></td>
-      <td><input type="number" class="table-input" value="${data.balanceQty ?? ''}" placeholder="0"></td>
+      <td><input type="number" class="table-input load-qty-input" value="${data.loadQty ?? ''}" readonly placeholder="0"></td>
+      <td><input type="number" class="table-input balance-qty-input" value="${data.balanceQty ?? ''}" readonly placeholder="0"></td>
       <td><input type="number" class="table-input actual-qty-input" value="${data.actualQty ?? ''}" placeholder="0"></td>
       <td><input type="number" class="table-input" value="${data.defectedQty ?? ''}" placeholder="0"></td>
       <td><input type="number" class="table-input" value="${data.thicknessQty ?? ''}" placeholder="0"></td>
@@ -132,7 +132,37 @@ document.addEventListener('DOMContentLoaded', () => {
       sizeDescInput.value = SAMPLE_DATA.sizeDescriptionMap[selectedSize] || '';
     });
 
-    // Load Plan input change → filter all dropdowns
+    // Helper: lock/unlock all fields in a row (except load plan)
+    function setRowFieldsLocked(locked) {
+      const allInputs = row.querySelectorAll('.table-input:not(.load-plan-input)');
+      const allSelects = row.querySelectorAll('.table-select');
+      const breakdownBtnEl = row.querySelector('.breakdown-btn');
+
+      allInputs.forEach(inp => {
+        // Keep readonly fields readonly regardless
+        if (inp.classList.contains('machine-desc-input') ||
+            inp.classList.contains('size-desc-input') ||
+            inp.classList.contains('load-qty-input') ||
+            inp.classList.contains('balance-qty-input') ||
+            inp.hasAttribute('readonly')) {
+          inp.disabled = locked;
+          return;
+        }
+        inp.disabled = locked;
+      });
+      allSelects.forEach(sel => { sel.disabled = locked; });
+      if (breakdownBtnEl) breakdownBtnEl.disabled = locked;
+    }
+
+    // Determine if this is a new empty row (no load plan data)
+    const isNewEmptyRow = !data.loadPlan;
+
+    // If new empty row, lock everything except Load Plan No.
+    if (isNewEmptyRow) {
+      setRowFieldsLocked(true);
+    }
+
+    // Load Plan input change → filter all dropdowns + unlock row
     const loadPlanInput = row.querySelector('.load-plan-input');
     loadPlanInput.addEventListener('change', () => {
       const lp = loadPlanInput.value.trim();
@@ -144,13 +174,23 @@ document.addEventListener('DOMContentLoaded', () => {
       const finishingEl = row.querySelector('.finishing-select');
 
       if (config) {
+        // Valid load plan → unlock all fields
+        setRowFieldsLocked(false);
         // Rebuild dropdowns with filtered values
         sizeEl.innerHTML = buildOptions(['', ...config.sizes], '');
         thicknessEl.innerHTML = buildOptions(['', ...config.thicknesses], '');
         familyEl.innerHTML = buildOptions(['', ...config.families], '');
         finishingEl.innerHTML = buildOptions(['', ...config.finishings], '');
+      } else if (lp === '') {
+        // Cleared load plan → lock fields again
+        setRowFieldsLocked(true);
+        sizeEl.innerHTML = buildOptions(SAMPLE_DATA.sizeValues, '');
+        thicknessEl.innerHTML = buildOptions(SAMPLE_DATA.thicknessValues, '');
+        familyEl.innerHTML = buildOptions(SAMPLE_DATA.familyValues, '');
+        finishingEl.innerHTML = buildOptions(SAMPLE_DATA.finishingValues, '');
       } else {
-        // Unknown load plan — show all options
+        // Unknown load plan — unlock but show all options
+        setRowFieldsLocked(false);
         sizeEl.innerHTML = buildOptions(SAMPLE_DATA.sizeValues, '');
         thicknessEl.innerHTML = buildOptions(SAMPLE_DATA.thicknessValues, '');
         familyEl.innerHTML = buildOptions(SAMPLE_DATA.familyValues, '');
@@ -166,9 +206,20 @@ document.addEventListener('DOMContentLoaded', () => {
       openBreakdownPopup(row);
     });
 
-    // Actual qty change - update total
+    // Actual qty change - update balance qty and total
     const actualQtyInput = row.querySelector('.actual-qty-input');
+    const loadQtyInput = row.querySelector('.load-qty-input');
+    const balanceQtyInput = row.querySelector('.balance-qty-input');
+
+    // Calculate initial balance qty
+    const initLoad = parseFloat(loadQtyInput.value) || 0;
+    const initActual = parseFloat(actualQtyInput.value) || 0;
+    balanceQtyInput.value = initLoad - initActual;
+
     actualQtyInput.addEventListener('input', () => {
+      const loadVal = parseFloat(loadQtyInput.value) || 0;
+      const actualVal = parseFloat(actualQtyInput.value) || 0;
+      balanceQtyInput.value = loadVal - actualVal;
       updateTotalQuantity();
     });
 
