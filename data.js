@@ -132,6 +132,55 @@ const SAMPLE_DATA = {
 };
 
 // ============================================
+// Load Plan → Allowed Dropdown Values Config
+// Each load plan restricts Family, Size, Thickness & Finishing
+// ============================================
+const LOAD_PLAN_CONFIG = {
+  '100101014175': {
+    families: ['Laminate Standard', 'Laminate MR Plus', 'Laminate Postforming', 'Laminate Chalk Board'],
+    sizes: ['AA', 'AC'],
+    thicknesses: ['0.60MM', '0.70MM', '0.80MM', '0.90MM', '1.00MM', '1.20MM', '1.50MM', 'MIX THICKNESS'],
+    finishings: ['Suede', 'Hi Gloss', 'Matt', 'Tuff Gloss', 'Glossy', 'Streak', 'Feathertouch', 'Wave', 'Linen', 'Horizon', 'Vertiline', 'Nuback Leather', 'Super Suede', 'No Finish / Gangue Pressed']
+  },
+  '100101014176': {
+    families: ['Laminate Standard', 'Laminate Chalk Board'],
+    sizes: ['AA'],
+    thicknesses: ['0.60MM', '0.70MM', '0.80MM'],
+    finishings: ['Glossy', 'Feathertouch', 'Wave', 'Suede']
+  },
+  '100106013063': {
+    families: ['Compact Standard', 'Total Waste'],
+    sizes: ['AA'],
+    thicknesses: ['6.00MM', '12.00MM', '18.00MM', 'MIX THICKNESS'],
+    finishings: ['Suede', 'Matt', 'No Finish / Gangue Pressed', 'Nuback Leather', 'Super Suede', 'Streak']
+  },
+  '100106010544': {
+    families: ['Compact Standard'],
+    sizes: ['AA'],
+    thicknesses: ['12.00MM'],
+    finishings: ['Suede']
+  },
+  '100101010528': {
+    families: ['Laminate Standard'],
+    sizes: ['AA'],
+    thicknesses: ['0.80MM', '1.00MM'],
+    finishings: ['Suede', 'Matt']
+  },
+  '100101014544': {
+    families: ['Laminate Standard', 'Laminate MR Plus'],
+    sizes: ['AA'],
+    thicknesses: ['0.60MM', '0.70MM', '0.80MM', '1.00MM'],
+    finishings: ['Suede', 'Matt', 'Glossy']
+  },
+  '100101014198': {
+    families: ['Laminate Standard', 'Laminate Chalk Board'],
+    sizes: ['AA'],
+    thicknesses: ['0.60MM', '0.70MM', '0.80MM', '1.00MM'],
+    finishings: ['Suede', 'Matt', 'Glossy', 'Tuff Gloss']
+  }
+};
+
+// ============================================
 // Sample Lines rows — top 12 from real data
 // Grouping: Load Plan No + Size + Thickness + Family + Finish + Grade = 1 row
 // ============================================

@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -9,6 +10,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
 </head>
+
 <body>
   <!-- SAP-style Toolbar -->
   <div class="sap-toolbar">
@@ -73,6 +75,28 @@
           <label for="total-waste">Total waste</label>
           <input type="text" id="total-waste" value="" class="header-input medium">
         </div>
+        <div class="header-row">
+          <label for="supervisor1">Supervisor 1</label>
+          <select id="supervisor1" class="header-input medium">
+            <option value="">-- Select --</option>
+            <option value="Kapil Giri">Kapil Giri</option>
+            <option value="Kapil Sharma">Kapil Sharma</option>
+            <option value="Savi Singh">Savi Singh</option>
+            <option value="Kiranpal">Kiranpal</option>
+            <option value="Satender">Satender</option>
+          </select>
+        </div>
+        <div class="header-row">
+          <label for="supervisor2">Supervisor 2</label>
+          <select id="supervisor2" class="header-input medium">
+            <option value="">-- Select --</option>
+            <option value="Kapil Giri">Kapil Giri</option>
+            <option value="Kapil Sharma">Kapil Sharma</option>
+            <option value="Savi Singh">Savi Singh</option>
+            <option value="Kiranpal">Kiranpal</option>
+            <option value="Satender">Satender</option>
+          </select>
+        </div>
       </div>
     </fieldset>
 
@@ -86,8 +110,10 @@
       <!-- Lines Tab -->
       <div class="tab-content active" id="tab-lines">
         <div class="table-toolbar">
-          <button class="icon-btn add-row-btn" id="add-line-row" title="Add Row"><span class="material-icons">add_circle</span></button>
-          <button class="icon-btn remove-row-btn" id="remove-line-row" title="Remove Row"><span class="material-icons">remove_circle</span></button>
+          <button class="icon-btn add-row-btn" id="add-line-row" title="Add Row"><span
+              class="material-icons">add_circle</span></button>
+          <button class="icon-btn remove-row-btn" id="remove-line-row" title="Remove Row"><span
+              class="material-icons">remove_circle</span></button>
         </div>
         <div class="table-wrapper">
           <table class="data-table" id="lines-table">
@@ -104,7 +130,6 @@
                 <th class="col-thickness-val">Thickness</th>
                 <th class="col-family">Family</th>
                 <th class="col-finishing">Finishing</th>
-                <th class="col-grade">Grade</th>
                 <th class="col-special-mat">Special Material</th>
                 <th class="col-load-qty">Load QTY</th>
                 <th class="col-balance-qty">Balance QTY</th>
@@ -124,8 +149,10 @@
       <!-- Manpower Tab -->
       <div class="tab-content" id="tab-manpower">
         <div class="table-toolbar">
-          <button class="icon-btn add-row-btn" id="add-manpower-row" title="Add Row"><span class="material-icons">add_circle</span></button>
-          <button class="icon-btn remove-row-btn" id="remove-manpower-row" title="Remove Row"><span class="material-icons">remove_circle</span></button>
+          <button class="icon-btn add-row-btn" id="add-manpower-row" title="Add Row"><span
+              class="material-icons">add_circle</span></button>
+          <button class="icon-btn remove-row-btn" id="remove-manpower-row" title="Remove Row"><span
+              class="material-icons">remove_circle</span></button>
         </div>
         <div class="table-wrapper">
           <table class="data-table" id="manpower-table">
@@ -135,6 +162,7 @@
                 <th class="col-machine">Machine</th>
                 <th class="col-machine-desc">Machine Description</th>
                 <th class="col-employee-id">Employee ID</th>
+
                 <th class="col-employee-name">Employee Name</th>
                 <th class="col-hours">Working Hours</th>
                 <th class="col-remarks">Remarks</th>
@@ -183,7 +211,8 @@
           </div>
           <div class="form-row">
             <label for="bd-remark">Remark</label>
-            <textarea id="bd-remark" class="form-input form-textarea" rows="3" placeholder='e.g. "Motor fall", "Blade change"'></textarea>
+            <textarea id="bd-remark" class="form-input form-textarea" rows="3"
+              placeholder='e.g. "Motor fall", "Blade change"'></textarea>
           </div>
         </div>
       </div>
@@ -197,4 +226,5 @@
   <script src="data.js"></script>
   <script src="app.js"></script>
 </body>
+
 </html>

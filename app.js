@@ -66,11 +66,19 @@ document.addEventListener('DOMContentLoaded', () => {
     const row = document.createElement('tr');
     row.dataset.index = lineCounter;
 
-    const sizeOptions = buildOptions(SAMPLE_DATA.sizeValues, data.size || '');
-    const thicknessOptions = buildOptions(SAMPLE_DATA.thicknessValues, data.thickness || '');
-    const familyOptions = buildOptions(SAMPLE_DATA.familyValues, data.family || '');
-    const finishingOptions = buildOptions(SAMPLE_DATA.finishingValues, data.finishing || '');
-    const gradeOptions = buildOptions(SAMPLE_DATA.gradeValues, data.grade || '');
+    // Check if this load plan has specific config
+    const lpConfig = LOAD_PLAN_CONFIG[data.loadPlan];
+
+    // Build filtered options if config exists, else use full list
+    const sizeList = lpConfig ? ['', ...lpConfig.sizes] : SAMPLE_DATA.sizeValues;
+    const thicknessList = lpConfig ? ['', ...lpConfig.thicknesses] : SAMPLE_DATA.thicknessValues;
+    const familyList = lpConfig ? ['', ...lpConfig.families] : SAMPLE_DATA.familyValues;
+    const finishingList = lpConfig ? ['', ...lpConfig.finishings] : SAMPLE_DATA.finishingValues;
+
+    const sizeOptions = buildOptions(sizeList, data.size || '');
+    const thicknessOptions = buildOptions(thicknessList, data.thickness || '');
+    const familyOptions = buildOptions(familyList, data.family || '');
+    const finishingOptions = buildOptions(finishingList, data.finishing || '');
 
     // Auto-resolve size description from size code
     const sizeDescValue = data.sizeDesc || SAMPLE_DATA.sizeDescriptionMap[data.size] || '';
@@ -80,16 +88,15 @@ document.addEventListener('DOMContentLoaded', () => {
     row.innerHTML = `
       <td class="col-checkbox"><input type="checkbox" class="table-checkbox line-checkbox"></td>
       <td class="col-sno"><span class="sno-display">${lineCounter}</span></td>
-      <td><input type="text" class="table-input" value="${data.machine || ''}" placeholder="Machine"></td>
-      <td><input type="text" class="table-input" value="${data.machineDesc || ''}" placeholder="Description"></td>
-      <td><input type="text" class="table-input" value="${data.node || ''}" placeholder="Node"></td>
-      <td><input type="text" class="table-input" value="${data.loadPlan || ''}" placeholder="Load Plan No."></td>
+      <td><input type="text" class="table-input machine-input" value="${data.machine || ''}" placeholder="Machine"></td>
+      <td><input type="text" class="table-input machine-desc-input" value="${data.machineDesc || ''}" readonly placeholder="Auto"></td>
+      <td><input type="text" class="table-input" value="${data.node || ''}" readonly placeholder="Node"></td>
+      <td><input type="text" class="table-input load-plan-input" value="${data.loadPlan || ''}" placeholder="Load Plan No."></td>
       <td><select class="table-select size-select">${sizeOptions}</select></td>
       <td><input type="text" class="table-input size-desc-input" value="${sizeDescValue}" readonly placeholder="Auto"></td>
-      <td><select class="table-select">${thicknessOptions}</select></td>
-      <td><select class="table-select">${familyOptions}</select></td>
-      <td><select class="table-select">${finishingOptions}</select></td>
-      <td><select class="table-select">${gradeOptions}</select></td>
+      <td><select class="table-select thickness-select">${thicknessOptions}</select></td>
+      <td><select class="table-select family-select">${familyOptions}</select></td>
+      <td><select class="table-select finishing-select">${finishingOptions}</select></td>
       <td><input type="text" class="table-input" value="${data.specialMaterial || ''}" placeholder="Material"></td>
       <td><input type="number" class="table-input" value="${data.loadQty ?? ''}" placeholder="0"></td>
       <td><input type="number" class="table-input" value="${data.balanceQty ?? ''}" placeholder="0"></td>
@@ -108,12 +115,49 @@ document.addEventListener('DOMContentLoaded', () => {
       breakdownData[lineCounter] = { ...data.breakdown };
     }
 
+    // Machine input change → auto-fill Machine Description
+    const machineInput = row.querySelector('.machine-input');
+    const machineDescInput = row.querySelector('.machine-desc-input');
+    machineInput.addEventListener('change', () => {
+      const code = machineInput.value.trim().toUpperCase();
+      const found = SAMPLE_DATA.machines.find(m => m.id === code);
+      machineDescInput.value = found ? found.desc : '';
+    });
+
     // Size dropdown change → auto-fill Size Description
     const sizeSelect = row.querySelector('.size-select');
     const sizeDescInput = row.querySelector('.size-desc-input');
     sizeSelect.addEventListener('change', () => {
       const selectedSize = sizeSelect.value;
       sizeDescInput.value = SAMPLE_DATA.sizeDescriptionMap[selectedSize] || '';
+    });
+
+    // Load Plan input change → filter all dropdowns
+    const loadPlanInput = row.querySelector('.load-plan-input');
+    loadPlanInput.addEventListener('change', () => {
+      const lp = loadPlanInput.value.trim();
+      const config = LOAD_PLAN_CONFIG[lp];
+
+      const sizeEl = row.querySelector('.size-select');
+      const thicknessEl = row.querySelector('.thickness-select');
+      const familyEl = row.querySelector('.family-select');
+      const finishingEl = row.querySelector('.finishing-select');
+
+      if (config) {
+        // Rebuild dropdowns with filtered values
+        sizeEl.innerHTML = buildOptions(['', ...config.sizes], '');
+        thicknessEl.innerHTML = buildOptions(['', ...config.thicknesses], '');
+        familyEl.innerHTML = buildOptions(['', ...config.families], '');
+        finishingEl.innerHTML = buildOptions(['', ...config.finishings], '');
+      } else {
+        // Unknown load plan — show all options
+        sizeEl.innerHTML = buildOptions(SAMPLE_DATA.sizeValues, '');
+        thicknessEl.innerHTML = buildOptions(SAMPLE_DATA.thicknessValues, '');
+        familyEl.innerHTML = buildOptions(SAMPLE_DATA.familyValues, '');
+        finishingEl.innerHTML = buildOptions(SAMPLE_DATA.finishingValues, '');
+      }
+      // Clear size description
+      row.querySelector('.size-desc-input').value = '';
     });
 
     // Breakdown button click
